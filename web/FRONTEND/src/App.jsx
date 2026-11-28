@@ -1,14 +1,3 @@
-<<<<<<< Updated upstream
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { ThemeProvider } from "./context/ThemeContext";
-
-import AppLayout from "./components/layout/AppLayout";
-import Dashboard from "./pages/Dashboard";
-
-import "./App.scss";
-
-function PlaceholderPage({ title, description }) {
-=======
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { ThemeProvider } from "./context/ThemeContext";
 import { MedicationProvider } from "./context/MedicationContext";
@@ -23,7 +12,6 @@ import History from "./pages/History";
 import "./App.scss";
 
 function NotFound() {
->>>>>>> Stashed changes
   return (
     <section className="page-placeholder">
       <p className="eyebrow">404</p>
@@ -36,45 +24,6 @@ function NotFound() {
 function App() {
   return (
     <ThemeProvider>
-<<<<<<< Updated upstream
-      <BrowserRouter>
-        <Routes>
-          <Route element={<AppLayout />}>
-            <Route path="/" element={<Dashboard />} />
-
-            <Route
-              path="/assistant"
-              element={
-                <PlaceholderPage
-                  title="AI Assistant"
-                  description="Your medication assistant will be built here."
-                />
-              }
-            />
-
-            <Route
-              path="/schedule"
-              element={
-                <PlaceholderPage
-                  title="Medication Schedule"
-                  description="Manage your medication routine here."
-                />
-              }
-            />
-
-            <Route
-              path="/profile"
-              element={
-                <PlaceholderPage
-                  title="Your Profile"
-                  description="Your personal details and preferences will appear here."
-                />
-              }
-            />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-=======
       <MedicationProvider>
         <BrowserRouter>
           <Routes>
@@ -92,7 +41,6 @@ function App() {
           </Routes>
         </BrowserRouter>
       </MedicationProvider>
->>>>>>> Stashed changes
     </ThemeProvider>
   );
 }
