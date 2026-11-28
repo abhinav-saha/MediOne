@@ -1,11 +1,10 @@
-
 import { GoogleGenAI } from "@google/genai";
 
-let geminiClient = null;
+let geminiClient;
 
-export const getGeminiClient = () => {
+export function getGeminiClient() {
   if (!process.env.GEMINI_API_KEY) {
-    const error = new Error("Gemini API key is missing.");
+    const error = new Error("Gemini is not configured. Add GEMINI_API_KEY to BACKEND/.env.");
     error.status = 503;
     throw error;
   }
@@ -17,7 +16,6 @@ export const getGeminiClient = () => {
   }
 
   return geminiClient;
-};
+}
 
-export const GEMINI_MODEL =
-  process.env.GEMINI_MODEL || "gemini-3.8-flash";
+export const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.8-flash";

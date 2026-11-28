@@ -5,16 +5,12 @@
   --surface: #211914;
   --surface-hover: #2d2119;
   --surface-soft: #38291e;
-
   --text: #f5efe6;
   --text-secondary: #b9a897;
-
   --border: #3a2c22;
-
   --accent: #f4c542;
   --accent-soft: #ffe29a;
   --gradient: linear-gradient(135deg, #e9b936, #f7d66b);
-
   --button-text: #281b0d;
 }
 
@@ -23,16 +19,12 @@
   --surface: #ffffff;
   --surface-hover: #fff9e9;
   --surface-soft: #fff3cd;
-
   --text: #30251b;
   --text-secondary: #827363;
-
   --border: #eee5d6;
-
   --accent: #e4ae18;
   --accent-soft: #f5d773;
   --gradient: linear-gradient(135deg, #f3c632, #ffe78d);
-
   --button-text: #30220d;
 }
 
@@ -47,13 +39,11 @@ html {
 }
 
 body {
-  font-family: 'DM Sans', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-
   min-width: 320px;
   min-height: 100vh;
-
+  background: var(--bg);
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
   transition: background 0.25s ease, color 0.25s ease;
 }
 
@@ -61,22 +51,40 @@ button,
 input,
 textarea,
 select {
-  font-family: inherit;
+  font: inherit;
 }
 
 button {
   cursor: pointer;
 }
 
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
 a {
-  text-decoration: none;
   color: inherit;
+  text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+#root {
+  min-height: 100vh;
 }
 
 .app-container {
   min-height: 100vh;
   background: var(--bg);
 }
+<<<<<<< Updated upstream
 
 .primary-button {
   background: var(--gradient);
@@ -102,3 +110,5 @@ a:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
+=======
+>>>>>>> Stashed changes

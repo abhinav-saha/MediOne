@@ -1,24 +1,36 @@
-
 export const AI_RESPONSE_SCHEMA = {
   type: "object",
-
   properties: {
-    reply: {
-      type: "string",
-      description: "A simple, friendly response to the user's latest message."
+    reply: { type: "string" },
+    issueSummary: { type: "string" },
+    assessment: { type: "string" },
+    recommendedActions: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          kind: {
+            type: "string",
+            enum: ["self_care", "medication_information", "follow_up"],
+          },
+          title: { type: "string" },
+          details: { type: "string" },
+        },
+        required: ["kind", "title", "details"],
+        additionalProperties: false,
+      },
     },
-
     intent: {
       type: "string",
       enum: [
         "general_chat",
+        "symptom_assessment",
         "prescription_extraction",
         "schedule_request",
         "interaction_question",
-        "other"
-      ]
+        "other",
+      ],
     },
-
     medicines: {
       type: "array",
       items: {
@@ -31,38 +43,23 @@ export const AI_RESPONSE_SCHEMA = {
           timing: { type: "string" },
           duration: { type: "string" },
           instructions: { type: "string" },
-          sourceEvidence: {
-            type: "string",
-            description: "Exact supporting text from the prescription or user message."
-          },
+          sourceEvidence: { type: "string" },
           confidence: {
             type: "string",
-            enum: ["clear", "uncertain", "unreadable", "not_available"]
-          }
+            enum: ["clear", "uncertain", "unreadable", "not_available"],
+          },
         },
         required: [
-          "name",
-          "strength",
-          "dosage",
-          "frequency",
-          "timing",
-          "duration",
-          "instructions",
-          "sourceEvidence",
-          "confidence"
+          "name", "strength", "dosage", "frequency", "timing",
+          "duration", "instructions", "sourceEvidence", "confidence",
         ],
-        additionalProperties: false
-      }
+        additionalProperties: false,
+      },
     },
-
     scheduleDraft: {
       type: "object",
       properties: {
-        status: {
-          type: "string",
-          enum: ["not_requested", "incomplete", "proposed"]
-        },
-
+        status: { type: "string", enum: ["not_requested", "incomplete", "proposed"] },
         entries: {
           type: "array",
           items: {
@@ -71,40 +68,31 @@ export const AI_RESPONSE_SCHEMA = {
               medicineName: { type: "string" },
               dosage: { type: "string" },
               frequency: { type: "string" },
-              timing: { type: "string" },
+              times: {
+                type: "array",
+                items: { type: "string", pattern: "^([01]\\d|2[0-3]):[0-5]\\d$" },
+              },
               duration: { type: "string" },
-              sourceEvidence: { type: "string" }
+              instructions: { type: "string" },
+              sourceType: {
+                type: "string",
+                enum: ["prescription", "user_provided", "unknown"],
+              },
+              sourceEvidence: { type: "string" },
             },
             required: [
-              "medicineName",
-              "dosage",
-              "frequency",
-              "timing",
-              "duration",
-              "sourceEvidence"
+              "medicineName", "dosage", "frequency", "times", "duration",
+              "instructions", "sourceType", "sourceEvidence",
             ],
-            additionalProperties: false
-          }
+            additionalProperties: false,
+          },
         },
-
-        missingInformation: {
-          type: "array",
-          items: { type: "string" }
-        },
-
-        userApprovalRequired: {
-          type: "boolean"
-        }
+        missingInformation: { type: "array", items: { type: "string" } },
+        userApprovalRequired: { type: "boolean" },
       },
-      required: [
-        "status",
-        "entries",
-        "missingInformation",
-        "userApprovalRequired"
-      ],
-      additionalProperties: false
+      required: ["status", "entries", "missingInformation", "userApprovalRequired"],
+      additionalProperties: false,
     },
-
     warnings: {
       type: "array",
       items: {
@@ -117,40 +105,23 @@ export const AI_RESPONSE_SCHEMA = {
               "prescription_uncertainty",
               "general_precaution",
               "urgent_symptom",
-              "other"
-            ]
+              "other",
+            ],
           },
           message: { type: "string" },
-          recommendedAction: { type: "string" }
+          recommendedAction: { type: "string" },
         },
-        required: [
-          "category",
-          "message",
-          "recommendedAction"
-        ],
-        additionalProperties: false
-      }
+        required: ["category", "message", "recommendedAction"],
+        additionalProperties: false,
+      },
     },
-
-    missingInformation: {
-      type: "array",
-      items: { type: "string" }
-    },
-
-    requiresProfessionalReview: {
-      type: "boolean"
-    }
+    missingInformation: { type: "array", items: { type: "string" } },
+    requiresProfessionalReview: { type: "boolean" },
   },
-
   required: [
-    "reply",
-    "intent",
-    "medicines",
-    "scheduleDraft",
-    "warnings",
-    "missingInformation",
-    "requiresProfessionalReview"
+    "reply", "issueSummary", "assessment", "recommendedActions", "intent",
+    "medicines", "scheduleDraft", "warnings", "missingInformation",
+    "requiresProfessionalReview",
   ],
-
-  additionalProperties: false
+  additionalProperties: false,
 };

@@ -1,53 +1,29 @@
-import { useState } from "react";
 import { Clock3, Check, BellRing } from "lucide-react";
+import { formatTime } from "../../utils/formatTime";
 
-function NextDose({ onTaken }) {
-  const [taken, setTaken] = useState(false);
-  const [reminded, setReminded] = useState(false);
-
-  const handleTaken = () => {
-    setTaken(true);
-    setReminded(false);
-    onTaken();
-  };
+function NextDose({ item, onTaken }) {
+  if (!item) {
+    return (
+      <section className="dashboard-card next-dose-card">
+        <p className="eyebrow">UPCOMING MEDICATION</p>
+        <h3>No scheduled doses yet</h3>
+        <p className="muted-text">Add a medicine and its clinician-approved schedule to see it here.</p>
+      </section>
+    );
+  }
 
   return (
     <section className="dashboard-card next-dose-card">
-      <p className="eyebrow">UPCOMING MEDICATION</p>
-
-      <div className="next-dose-time">
-        <Clock3 size={18} />
-        <span>8:00 PM</span>
+      <p className="eyebrow">NEXT UNMARKED SCHEDULED DOSE</p>
+      <div className="next-dose-time"><Clock3 size={18} /><span>{formatTime(item.time)}</span></div>
+      <h3>{item.name}</h3>
+      <p className="muted-text">{item.dosage}{item.instructions ? ` · ${item.instructions}` : ""}</p>
+      <div className="dose-actions">
+        <button className="primary-button" onClick={() => onTaken(item)}>
+          <Check size={17} /> Mark as taken
+        </button>
       </div>
-
-      <h3>Medication A</h3>
-      <p className="muted-text">Demo medication · 1 tablet</p>
-
-      {taken ? (
-        <div className="dose-success">
-          <Check size={18} />
-          Marked as taken
-        </div>
-      ) : (
-        <div className="dose-actions">
-          <button className="primary-button" onClick={handleTaken}>
-            <Check size={17} />
-            Mark as taken
-          </button>
-
-          <button
-            className="secondary-button"
-            onClick={() => setReminded(true)}
-          >
-            <BellRing size={17} />
-            Remind later
-          </button>
-        </div>
-      )}
-
-      {reminded && !taken && (
-        <p className="reminder-message">Reminder marked for later.</p>
-      )}
+      <p className="field-help">Only mark this after the dose has actually been taken.</p>
     </section>
   );
 }

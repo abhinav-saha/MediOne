@@ -1,4 +1,5 @@
 import "dotenv/config";
+<<<<<<< Updated upstream
 
 import express from "express";
 import cors from "cors";
@@ -80,3 +81,45 @@ const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log(`Medicine Companion backend running on port ${PORT}`);
 });
+=======
+import app from "./app.js";
+import {
+  connectToDatabase,
+  disconnectFromDatabase,
+} from "./config/database.js";
+
+const PORT = Number(process.env.PORT || 3001);
+let server;
+
+async function startServer() {
+  try {
+    await connectToDatabase();
+
+    server = app.listen(PORT, () => {
+      console.log(`MediOne API listening on http://localhost:${PORT}`);
+    });
+  } catch (error) {
+    console.error("Could not start MediOne backend:", error.message);
+    process.exit(1);
+  }
+}
+
+async function shutdown(signal) {
+  console.log(`${signal} received. Shutting down MediOne...`);
+
+  if (server) {
+    await new Promise((resolve) => server.close(resolve));
+  }
+
+  try {
+    await disconnectFromDatabase();
+  } finally {
+    process.exit(0);
+  }
+}
+
+process.on("SIGINT", () => void shutdown("SIGINT"));
+process.on("SIGTERM", () => void shutdown("SIGTERM"));
+
+void startServer();
+>>>>>>> Stashed changes

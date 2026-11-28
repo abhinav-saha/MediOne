@@ -1,18 +1,31 @@
 {
   "name": "backend",
   "version": "1.0.0",
+<<<<<<< Updated upstream
   "description": "",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1" ,
         "dev": "nodemon src/server.js",
     "start": "node src/server.js"
+=======
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "check": "node --check src/server.js && node --check src/app.js"
+>>>>>>> Stashed changes
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "dependencies": {
+<<<<<<< Updated upstream
     "@google/genai": "^3.6.1",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
@@ -21,5 +34,18 @@
   },
   "devDependencies": {
     "nodemon": "^3.1.14"
+=======
+    "@google/genai": "^3.2.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.2.1",
+    "helmet": "^8.1.0",
+    "mongoose": "^8.19.1",
+    "multer": "^2.0.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+>>>>>>> Stashed changes
   }
 }
